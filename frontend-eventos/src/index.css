@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #EBF0F6;
+  --color-brand-card: #FFFFFF;
+  --color-brand-primary: #0DBF7E;
+  --color-brand-primary-dark: #0AA76E;
+  --color-brand-fore: #1A2033;
+  --color-brand-muted: #6B7A99;
+  --color-brand-border: rgba(26, 32, 51, 0.1);
+  --color-brand-secondary: #DCE8F5;
+  --color-brand-input: #F2F6FB;
+  --color-brand-danger: #E53E3E;
+
+  --font-display: "DM Serif Display", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-4px); }
+  40%     { transform: translateX(4px); }
+  60%     { transform: translateX(-3px); }
+  80%     { transform: translateX(3px); }
+}
+
+.animate-toast-in { animation: toast-in 0.25s ease-out; }
+.animate-fade-up  { animation: fade-up  0.3s  ease-out; }
+.animate-shake    { animation: shake    0.4s  ease-in-out; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-brand-bg);
+  color: var(--color-brand-fore);
+}
