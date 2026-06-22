@@ -2,7 +2,8 @@ import axios from 'axios';
 import { getToken, removeToken } from './auth';
 
 const api = axios.create({
-  baseURL: 'http://localhost:3000',
+    baseURL: 'https://proyecto-eventos-production-035e.up.railway.app'
+ /// baseURL: 'http://localhost:3000',
 });
 
 api.interceptors.request.use((config) => {

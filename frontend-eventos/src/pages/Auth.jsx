@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import api from '../api/api';
 import { setToken } from '../api/auth';
 import { useToast } from '../context/ToastContext';
@@ -95,7 +95,14 @@ export default function Auth() {
   });
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-brand-bg">
+    <div className="min-h-screen pt-[60px] flex items-center justify-center p-4 bg-brand-bg">
+      <Link to="/"
+        className="fixed top-4 left-5 z-50 flex items-center gap-1.5 text-xs font-semibold text-brand-muted hover:text-brand-fore transition-colors">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Volver al inicio
+      </Link>
       <div
         className={`w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl flex animate-fade-up ${shake ? 'animate-shake' : ''}`}
         style={{ boxShadow: '0 24px 80px rgba(26,32,51,0.15)', minHeight: 540 }}
