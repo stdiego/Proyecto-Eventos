@@ -3,12 +3,37 @@ import { Link, useNavigate } from 'react-router-dom';
 import api from '../api/api';
 import { getToken } from '../api/auth';
 import Navbar from '../components/Navbar';
+import {
+    Presentation,
+    Wrench,
+    BookOpen,
+    Landmark,
+} from 'lucide-react';
 
 const CAT_STYLE = {
-  Conferencia: { color: '#7C3AED', bg: '#EDE9FF', emoji: '🎤' },
-  Taller:      { color: '#D97706', bg: '#FEF3C7', emoji: '🔧' },
-  Seminario:   { color: '#0369A1', bg: '#E0F2FE', emoji: '📚' },
-  Congreso:    { color: '#059669', bg: '#D1FAE5', emoji: '🏛️' },
+    Conferencia: {
+        color: '#7C3AED',
+        bg: '#EDE9FF',
+        icon: <Presentation size={28} />,
+    },
+
+    Taller: {
+        color: '#D97706',
+        bg: '#FEF3C7',
+        icon: <Wrench size={28} />
+    },
+
+    Seminario: {
+        color: '#0369A1',
+        bg: '#E0F2FE',
+        icon: <BookOpen size={28} />
+    },
+
+    Congreso: {
+        color: '#059669',
+        bg: '#D1FAE5',
+        icon: <Landmark size={28} />
+    },
 };
 const CATEGORIES = ['Seminario', 'Taller', 'Conferencia', 'Congreso'];
 
@@ -251,17 +276,22 @@ export default function Landing() {
                     <div className="featured-header">
                       <div style={{ position: 'relative', zIndex: 2, flex: 1 }}>
                         <p style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#0DBF7E', marginBottom: '0.5rem' }}>
-                          ⭐ Evento destacado
+                          Evento destacado
                         </p>
                         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, color: '#1a2033', lineHeight: 1.2 }}>
                           {featured.title}
                         </h2>
                       </div>
-                      <span className="featured-category"
-                            style={{ color: (CAT_STYLE[featured.category] || CAT_STYLE.Seminario).color, marginLeft: '1rem' }}>
-                    {(CAT_STYLE[featured.category] || CAT_STYLE.Seminario).emoji}
-                        {featured.category}
-                  </span>
+                        <span
+                            className="featured-category"
+                            style={{
+                                color: (CAT_STYLE[featured.category] || CAT_STYLE.Seminario).color,
+                                marginLeft: '1rem'
+                            }}
+                        >
+  {(CAT_STYLE[featured.category] || CAT_STYLE.Seminario).icon}
+                            {featured.category}
+</span>
                     </div>
                     <div className="featured-body">
                       <div className="featured-meta">
@@ -286,7 +316,7 @@ export default function Landing() {
                         )}
                       </div>
                       <div className="featured-capacity">
-                        <span className="featured-capacity-label">🎫 Cupos disponibles</span>
+                        <span className="featured-capacity-label">Cupos disponibles</span>
                         <span className="featured-capacity-value"
                               style={{ color: featured.capacity <= 0 ? '#E53E3E' : '#0DBF7E' }}>
                       {featured.capacity <= 0 ? 'Agotados' : featured.capacity}
@@ -381,11 +411,15 @@ export default function Landing() {
               opacity: 1;
             }
             .category-emoji {
-              font-size: 2.5rem;
-              margin-bottom: 1rem;
-              display: inline-block;
-              transition: transform 0.3s ease;
-            }
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.6);
+  flex-shrink: 0;
+}
             .category-card:hover .category-emoji {
               transform: scale(1.15) rotate(5deg);
             }
@@ -433,13 +467,40 @@ export default function Landing() {
                               background: cs.bg,
                               borderColor: `${cs.color}40`,
                             }}>
-                      <div className="category-emoji">{cs.emoji}</div>
-                      <div className="category-name" style={{ color: cs.color }}>
-                        {cat}
-                      </div>
-                      <div className="category-count" style={{ color: cs.color }}>
-                        {count} evento{count !== 1 ? 's' : ''}
-                      </div>
+                        <div
+                            style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '16px',
+                                position: 'relative',
+                                zIndex: 1,
+                            }}
+                        >
+                            <div className="category-emoji">
+                                {cs.icon}
+                            </div>
+
+                            <div>
+                                <div
+                                    className="category-name"
+                                    style={{
+                                        color: cs.color,
+                                        marginBottom: '4px',
+                                    }}
+                                >
+                                    {cat}
+                                </div>
+
+                                <div
+                                    className="category-count"
+                                    style={{
+                                        color: cs.color,
+                                    }}
+                                >
+                                    {count} evento{count !== 1 ? 's' : ''}
+                                </div>
+                            </div>
+                        </div>
                     </button>
                 );
               })}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../api/api';
 import Navbar from '../components/Navbar';
 import { useToast } from '../context/ToastContext';
+import { CalendarX, CalendarDays,  MapPin } from 'lucide-react';
 
 export default function MyEvents() {
   const [registrations, setRegistrations] = useState([]);
@@ -50,7 +51,24 @@ export default function MyEvents() {
           </div>
         ) : registrations.length === 0 ? (
           <div className="text-center py-16 rounded-2xl border border-brand-border bg-white">
-            <p className="text-4xl mb-3 opacity-30">📭</p>
+            <div
+                style={{
+                  width: '72px',
+                  height: '72px',
+                  margin: '0 auto 16px',
+                  borderRadius: '20px',
+                  background: '#F8FAFC',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+            >
+              <CalendarX
+                  size={40}
+                  strokeWidth={1.5}
+                  color="#94A3B8"
+              />
+            </div>
             <p className="text-sm text-brand-muted mb-2">No tienes inscripciones activas.</p>
             <a href="/events" className="text-sm font-bold" style={{ color: '#0DBF7E' }}>Explora el catálogo →</a>
           </div>
@@ -72,13 +90,28 @@ export default function MyEvents() {
                   style={{ fontFamily: 'var(--font-display)' }}>
                   {r.event?.title}
                 </h4>
-                <div className="space-y-1 mb-4 text-xs text-brand-muted">
+                <div className="space-y-2 mb-4 text-xs text-brand-muted">
                   {r.event?.date && (
-                    <p>📅 {new Date(r.event.date).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })}
-                      {r.event.time && ` · ${r.event.time}`}
-                    </p>
+                      <div className="flex items-center gap-2">
+                        <CalendarDays size={14} />
+
+                        <span>
+        {new Date(r.event.date).toLocaleDateString('es-CO', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        })}
+                          {r.event.time && ` · ${r.event.time}`}
+      </span>
+                      </div>
                   )}
-                  {r.event?.location && <p>📍 {r.event.location}</p>}
+
+                  {r.event?.location && (
+                      <div className="flex items-center gap-2">
+                        <MapPin size={14} />
+                        <span>{r.event.location}</span>
+                      </div>
+                  )}
                 </div>
                 <button onClick={() => cancel(r.id, r.event?.title)}
                   className="w-full py-2 rounded-xl text-xs font-bold transition-all active:scale-95"

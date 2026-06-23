@@ -4,6 +4,7 @@ import api from '../api/api';
 import { isAdmin, getToken } from '../api/auth';
 import Navbar from '../components/Navbar';
 import { useToast } from '../context/ToastContext';
+import { Ticket, ClipboardList, Trash2  } from 'lucide-react';
 
 const CAT_STYLE = {
   Conferencia: { color: '#7C3AED', bg: '#EDE9FF' },
@@ -311,7 +312,17 @@ export default function Events() {
                     ) : (
                       <div className="flex items-center justify-between px-3 py-2 rounded-lg mb-4 text-[11px]"
                         style={{ fontFamily: 'var(--font-mono)', background: full ? '#FEE2E2' : '#F2F6FB' }}>
-                        <span style={{ color: '#6B7A99' }}>🎫 Cupos</span>
+                        <span
+                            style={{
+                              color: '#6B7A99',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '6px'
+                            }}
+                        >
+  <Ticket size={16} />
+  Cupos
+</span>
                         <span style={{ color: full ? '#E53E3E' : '#0DBF7E', fontWeight: 700 }}>
                           {full ? 'Agotados' : `${e.capacity} disponibles`}
                         </span>
@@ -357,14 +368,35 @@ export default function Events() {
                     </div>
 
                     {admin && (
-                      <div className="flex gap-2 mt-2">
-                        <a href={`/admin/attendance/${e.id}`}
-                          className="flex-1 text-center hover:underline text-[11px] font-bold"
-                          style={{ color: '#0DBF7E' }}>📋 Asistencia</a>
-                        <button onClick={() => doDelete(e.id, e.title)}
-                          className="flex-1 text-center text-[11px] font-bold hover:underline"
-                          style={{ color: '#E53E3E' }}>Eliminar</button>
-                      </div>
+                        <div className="flex gap-3 mt-3">
+                          <a
+                              href={`/admin/attendance/${e.id}`}
+                              className="flex-1 py-2 rounded-lg border"
+                              style={{
+                                color: '#0DBF7E',
+                                borderColor: '#0DBF7E30'
+                              }}
+                          >
+    <span className="flex items-center justify-center gap-2">
+      <ClipboardList size={16} />
+      Asistencia
+    </span>
+                          </a>
+
+                          <button
+                              onClick={() => doDelete(e.id, e.title)}
+                              className="flex-1 py-2 rounded-lg border"
+                              style={{
+                                color: '#E53E3E',
+                                borderColor: '#E53E3E30'
+                              }}
+                          >
+    <span className="flex items-center justify-center gap-2">
+      <Trash2 size={16} />
+      Eliminar
+    </span>
+                          </button>
+                        </div>
                     )}
                   </div>
                 </div>
