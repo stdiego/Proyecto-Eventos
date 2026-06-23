@@ -1,20 +1,8 @@
 import {
-  Controller,
-  Get,
-  Post,
-  Put,
-  Delete,
-  Body,
-  Param,
-  UseGuards,
-  ParseIntPipe,
+  Controller, Get, Post, Put, Delete,
+  Body, Param, UseGuards, ParseIntPipe,
 } from '@nestjs/common';
-import {
-  ApiTags,
-  ApiOperation,
-  ApiResponse,
-  ApiBearerAuth,
-} from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { EventsService } from './events.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
@@ -26,8 +14,7 @@ import { CreateEventDto } from './create-event.dto';
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
 
-  // Público: la landing y el catálogo se ven sin iniciar sesión
-  @ApiOperation({ summary: 'Listar todos los eventos (público)' })
+  @ApiOperation({ summary: 'Listar todos los eventos (público, sin token)' })
   @Get()
   findAll() {
     return this.eventsService.findAll();

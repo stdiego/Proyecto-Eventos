@@ -4,10 +4,9 @@ import { User } from '../users/entity/user.entity';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
 import { RegisterDto } from './register.dto';
 import { LoginDto } from './login.dto';
-
-const ADMIN_SECRET = 'unicauca2026'; // ← cambia por tu clave real
 
 @Injectable()
 export class AuthService {
@@ -15,6 +14,7 @@ export class AuthService {
     @InjectRepository(User)
     private userRepository: Repository<User>,
     private jwtService: JwtService,
+    private configService: ConfigService,
   ) {}
 
   async register(data: RegisterDto & { adminCode?: string }) {
@@ -24,7 +24,9 @@ export class AuthService {
     if (exists) throw new BadRequestException('El usuario ya existe');
 
     const hashed = await bcrypt.hash(data.password, 10);
-    const role = data.adminCode === ADMIN_SECRET ? 'admin' : 'participant';
+
+    const adminSecret = this.configService.get<string>('ADMIN_SECRET');
+    const role = data.adminCode === adminSecret ? 'admin' : 'participant';
 
     const user = this.userRepository.create({
       name: data.name,
