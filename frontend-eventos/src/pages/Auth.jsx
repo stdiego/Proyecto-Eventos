@@ -21,15 +21,6 @@ function Illustration() {
       <rect x="80" y="134" width="100" height="6" rx="3" fill="#F1F5F9"/>
       <rect x="80"  y="146" width="60" height="20" rx="6" fill="#0DBF7E"/>
       <rect x="148" y="146" width="60" height="20" rx="6" fill="#DBEAFE"/>
-      <ellipse cx="160" cy="222" rx="22" ry="28" fill="#1E3A5F"/>
-      <circle cx="160" cy="192" r="18" fill="#F5CBA7"/>
-      <ellipse cx="160" cy="178" rx="18" ry="10" fill="#2C3E50"/>
-      <path d="M138 225 Q110 235 100 245" stroke="#F5CBA7" strokeWidth="10" strokeLinecap="round"/>
-      <path d="M182 225 Q210 235 220 245" stroke="#F5CBA7" strokeWidth="10" strokeLinecap="round"/>
-      <rect x="95" y="243" width="130" height="18" rx="6" fill="#E2E8F0" stroke="#CBD5E1" strokeWidth="1.5"/>
-      {[0,1,2,3,4].map((i) => (
-        <rect key={i} x={102+i*24} y="248" width="16" height="6" rx="2" fill="white" opacity="0.8"/>
-      ))}
       <rect x="272" y="190" width="42" height="42" rx="12" fill="#0DBF7E"/>
       <rect x="283" y="205" width="20" height="16" rx="3" fill="white"/>
       <path d="M287 205 Q287 198 293 198 Q299 198 299 205" stroke="white" strokeWidth="2.5" strokeLinecap="round" fill="none"/>
