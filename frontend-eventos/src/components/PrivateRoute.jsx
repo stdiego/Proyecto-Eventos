@@ -1,6 +1,19 @@
 import { Navigate } from 'react-router-dom';
-import { getToken } from '../api/auth';
+import { getToken, isAdmin } from '../api/auth';
 
-export default function PrivateRoute({ children }) {
-  return getToken() ? children : <Navigate to="/login" replace />;
+/**
+ * Protege rutas que requieren sesión activa.
+ * Si se pasa requireAdmin={true}, también verifica que el usuario sea admin;
+ * si no lo es, redirige a /events en lugar de dejarlo ver el panel.
+ */
+export default function PrivateRoute({ children, requireAdmin = false }) {
+  if (!getToken()) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (requireAdmin && !isAdmin()) {
+    return <Navigate to="/events" replace />;
+  }
+
+  return children;
 }
